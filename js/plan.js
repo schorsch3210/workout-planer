@@ -20,7 +20,7 @@ export const eventDate = (event) => event.start_date_local.slice(0, 10);
 
 export function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('de-CH', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(y, m - 1, d).toLocaleDateString('de-AT', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 // carbs: { perHour, text }, der Text kommt unter die Blöcke in die Beschreibung.

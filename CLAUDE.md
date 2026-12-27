@@ -12,7 +12,7 @@ Intervals.icu-Kalender und von dort zum Wahoo ROAM. Schritte und Entscheidungen:
 - Schritte aus `PLAN.md` der Reihe nach umsetzen.
 - Nach jedem funktionierenden Schritt einen Commit machen. Vorher testen.
 - Commit-Nachrichten auf Deutsch, kurz und verständlich.
-- Oberfläche der App auf Deutsch.
+- Oberfläche der App auf Deutsch, österreichische Schreibweise mit „ß“ (groß, heißt, gleichmäßig; aber dass, muss, lässt).
 
 ## Technik
 

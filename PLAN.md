@@ -111,7 +111,7 @@ Jeder Schritt endet mit einem Test und einem Commit.
 | 3 h | 45 g/h | 60 g/h | 75 g/h |
 | ab 4 h | 60 g/h | 75 g/h | 90 g/h |
 
-Dazwischen steigen die Werte gleichmässig an und werden auf 5 g gerundet.
+Dazwischen steigen die Werte gleichmäßig an und werden auf 5 g gerundet.
 Die Prozentzahl ist die Intensität aus dem Baukasten. Reine Erholung unter 90 min: nichts.
 Über 60 g/h nur mit Glukose und Fruktose, hohe Mengen langsam steigern.
 Das sind allgemeine Richtwerte und keine medizinische Beratung.

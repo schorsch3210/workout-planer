@@ -18,3 +18,12 @@ test('Symbole im Manifest gibt es in der angegebenen Grösse', () => {
     assert.equal(`${data.readUInt32BE(16)}x${data.readUInt32BE(20)}`, icon.sizes);
   }
 });
+
+test('Texte in der Oberfläche in österreichischer Schreibweise mit „ß“', () => {
+  const files = ['index.html', 'manifest.webmanifest', ...readdirSync(new URL('js/', root)).map((f) => `js/${f}`)];
+  for (const file of files) {
+    // Kommentare zählen nicht, sie sind in der App nicht zu sehen.
+    const text = read(file).replace(/(^|\s)\/\/.*$/gm, '');
+    assert.doesNotMatch(text, /heiss|mässig|schliess|gross|grösse|ausser|äusser|draussen|fliess|weiss|strasse|gemäss|de-CH/i, file);
+  }
+});

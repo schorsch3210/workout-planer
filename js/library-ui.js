@@ -137,7 +137,7 @@ async function rename(entry, value) {
   renderList();
   updateLibrary();
   if (saved.moving_time !== current.moving_time) show('own-message', `„${name}“ umbenannt. Die Dauer hat sich dabei aber geändert. Bitte sieh dir das Training in Intervals.icu an.`, 'bad');
-  else show('own-message', `„${entry.name}“ heisst jetzt „${name}“.`, 'good');
+  else show('own-message', `„${entry.name}“ heißt jetzt „${name}“.`, 'good');
 }
 
 function open(entry) {

@@ -6,7 +6,7 @@ const FILES = [
   'fonts/manrope.woff2', 'images/berge-dunkel.jpg', 'images/berge-hell.jpg',
   'js/api.js', 'js/app.js', 'js/builder.js', 'js/calendar.js', 'js/carbs-ui.js', 'js/carbs.js', 'js/dom.js', 'js/edit.js', 'js/install.js',
   'js/library-ui.js', 'js/library.js', 'js/model.js', 'js/plan.js', 'js/profile.js', 'js/shell.js', 'js/templates.js',
-  'js/theme.js', 'js/workout.js',
+  'js/theme.js', 'js/version.js', 'js/workout.js',
 ];
 
 self.addEventListener('install', (event) => {

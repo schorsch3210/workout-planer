@@ -6,6 +6,7 @@ import { initLibrary, refreshLibrary, setLibraryRide, updateLibrary } from './li
 import { initCarbs, setCarbsRide, updateCarbs } from './carbs-ui.js';
 import { getKey, h, run, show } from './dom.js';
 import { initShell } from './shell.js';
+import { VERSION, VERSIONS, VERSION_DATE } from './version.js';
 import { checkSetup, rideSettings } from './workout.js';
 
 const $ = (id) => document.getElementById(id);
@@ -59,6 +60,13 @@ initCalendar();
 initLibrary();
 initCarbs();
 initShell();
+
+$('version').textContent = `Version ${VERSION} vom ${VERSION_DATE}`;
+$('news').replaceChildren(...VERSIONS.flatMap(({ version, date, news }, i) => [
+  i > 0 && h('h3', {}, `Version ${version} vom ${date}`),
+  h('ul', {}, news.map((text) => h('li', {}, text))),
+].filter(Boolean)));
+
 const saved = getKey();
 if (saved) {
   // Das Eingabefeld erscheint nur, wenn die gespeicherte Verbindung nicht klappt.

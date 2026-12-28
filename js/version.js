@@ -2,6 +2,16 @@
 // Bis 1.0 mit 0.9.1, 0.9.2 und so weiter. Danach neue Funktion: 1.1, kleine Korrektur: 1.0.1. Auch in package.json ändern.
 export const VERSIONS = [
   {
+    version: '0.9.1',
+    date: '28.12.2026',
+    news: [
+      'Vorlage „Grundlage“ nach Watt etwas lockerer: 65 % statt 70 % vom FTP',
+      'Einfahren in den Vorlagen nach Watt beginnt bei 55 % und steigt auf 65 oder 70 %',
+      'Ausfahren in den Vorlagen nach Watt geht von 65 auf 55 %',
+      'Deine gespeicherten Trainings und die Vorlagen nach Puls bleiben gleich',
+    ],
+  },
+  {
     version: '0.9',
     date: '27.12.2026',
     news: [

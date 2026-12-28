@@ -29,7 +29,8 @@ test('Belastung nach Puls und nach Watt passt ungefähr zusammen', () => {
   for (const t of TEMPLATES.filter((x) => x.hr)) {
     for (const v of t.variants) {
       const [power, hr] = ['POWER', 'HR'].map((target) => estimateLoad(buildTemplate(t, v, { target, unit: '%' })).tss);
-      assert.ok(Math.abs(hr - power) <= Math.max(5, power * 0.15), `${t.name} ${v.label}: ${power} / ${hr}`);
+      // 20 % Spielraum: „Grundlage“ ist nach Watt absichtlich lockerer (65 % FTP) als nach Puls.
+      assert.ok(Math.abs(hr - power) <= Math.max(5, power * 0.2), `${t.name} ${v.label}: ${power} / ${hr}`);
     }
   }
 });
@@ -54,5 +55,16 @@ test('nach Watt haben alle Vorlagen feste Werte statt Bereiche', () => {
       const steps = (blocks) => blocks.flatMap((b) => (b.type === 'repeat' ? steps(b.blocks) : b.type === 'step' ? [b] : []));
       assert.ok(steps(w.blocks).every((s) => s.low === s.high), w.name);
     }
+  }
+});
+
+test('Einfahren, Grundlage und Ausfahren haben die gewünschten Werte', () => {
+  const ends = (w) => [w.blocks[0], w.blocks.at(-1)].map((b) => [b.from, b.to]);
+  for (const { t, w } of all({ target: 'POWER', unit: '%' }).filter((x) => x.t.name !== 'Erholung')) {
+    assert.deepEqual(ends(w), [[55, ['Grundlage', 'Tempo'].includes(t.name) ? 65 : 70], [65, 55]], w.name);
+    if (t.name === 'Grundlage') assert.equal(w.blocks[1].low, 65);
+  }
+  for (const { w } of all({ target: 'HR', unit: '%' }).filter((x) => x.w.target === 'HR' && x.t.name !== 'Erholung')) {
+    assert.deepEqual(ends(w), [[65, 80], [80, 65]], w.name);
   }
 });

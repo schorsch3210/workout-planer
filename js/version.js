@@ -2,6 +2,11 @@
 // Bis 1.0 mit 0.9.1, 0.9.2 und so weiter. Danach neue Funktion: 1.1, kleine Korrektur: 1.0.1. Auch in package.json ändern.
 export const VERSIONS = [
   {
+    version: '0.9.2',
+    date: '28.12.2026',
+    news: ['Vorlage „Grundlage“ nach Puls etwas lockerer: 78–85 % statt 80–87 % vom Schwellenpuls, passend zu den neuen Watt-Werten'],
+  },
+  {
     version: '0.9.1',
     date: '28.12.2026',
     news: [

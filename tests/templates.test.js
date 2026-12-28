@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TEMPLATES, buildTemplate } from '../js/templates.js';
+import { segments } from '../js/edit.js';
 import { estimateLoad, flatten, totalSeconds, validate } from '../js/model.js';
 
 const all = (steering) => TEMPLATES.flatMap((t) => t.variants.map((v) => ({ t, v, w: buildTemplate(t, v, steering) })));
@@ -29,8 +30,7 @@ test('Belastung nach Puls und nach Watt passt ungefähr zusammen', () => {
   for (const t of TEMPLATES.filter((x) => x.hr)) {
     for (const v of t.variants) {
       const [power, hr] = ['POWER', 'HR'].map((target) => estimateLoad(buildTemplate(t, v, { target, unit: '%' })).tss);
-      // 20 % Spielraum: „Grundlage“ ist nach Watt absichtlich lockerer (65 % FTP) als nach Puls.
-      assert.ok(Math.abs(hr - power) <= Math.max(5, power * 0.2), `${t.name} ${v.label}: ${power} / ${hr}`);
+      assert.ok(Math.abs(hr - power) <= Math.max(5, power * 0.15), `${t.name} ${v.label}: ${power} / ${hr}`);
     }
   }
 });
@@ -64,7 +64,16 @@ test('Einfahren, Grundlage und Ausfahren haben die gewünschten Werte', () => {
     assert.deepEqual(ends(w), [[55, ['Grundlage', 'Tempo'].includes(t.name) ? 65 : 70], [65, 55]], w.name);
     if (t.name === 'Grundlage') assert.equal(w.blocks[1].low, 65);
   }
-  for (const { w } of all({ target: 'HR', unit: '%' }).filter((x) => x.w.target === 'HR' && x.t.name !== 'Erholung')) {
+  for (const { t, w } of all({ target: 'HR', unit: '%' }).filter((x) => x.w.target === 'HR' && x.t.name !== 'Erholung')) {
     assert.deepEqual(ends(w), [[65, 80], [80, 65]], w.name);
+    if (t.name === 'Grundlage') assert.deepEqual([w.blocks[1].low, w.blocks[1].high], [78, 85]);
+  }
+});
+
+test('Grundlage liegt nach Watt und nach Puls in Zone 2', () => {
+  for (const target of ['POWER', 'HR']) {
+    for (const { w } of all({ target, unit: '%' }).filter((x) => x.t.name === 'Grundlage')) {
+      assert.equal(segments(w).find((s) => s.path[0] === 1).zone, 2, `${w.name} ${target}`);
+    }
   }
 });

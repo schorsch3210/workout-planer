@@ -9,7 +9,7 @@ const MIN = 60;
 const LEVELS = {
   recovery: { power: [50], hr: [65, 75] },
   pause: { power: [50], hr: [70, 80] },
-  endurance: { power: [65], hr: [80, 87] },
+  endurance: { power: [65], hr: [78, 85] },
   tempo: { power: [80], hr: [89, 93] },
   sweetspot: { power: [90], hr: [92, 96] },
   threshold: { power: [95], hr: [96, 100] },
